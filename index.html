@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kushal Kumar Potta</title>
-<meta name="description" content="Kushal Kumar Potta — Software Engineer & Applied ML student at Penn. Two case studies, real impact numbers, and a live interactive demo." />
+<meta name="description" content="Kushal Kumar Potta | Software Engineer & Applied ML student at Penn. Case studies with real impact numbers, plus live demos of a C++ matching engine and an applied-ML home-buying site." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,8 +17,7 @@
     <a href="#top" class="nav-brand">Kushal Kumar Potta</a>
     <div class="nav-links">
       <a href="#work">Work</a>
-      <a href="projects-tesla.html">Projects</a>
-      <a href="projects-infra.html">Infra Projects</a>
+      <a href="project-estately.html">Estately</a>
       <a href="project-lob-engine.html">Matching Engine</a>
       <a href="#experience">Experience</a>
       <a href="#contact" class="nav-cta">Contact</a>
@@ -29,10 +28,10 @@
 <header id="top" class="hero">
   <div class="hero-inner">
     <p class="eyebrow">Software Engineer &middot; Applied ML &middot; Penn MSE '28</p>
-    <h1>I build systems that turn <span class="hl">manual work</span> into automation &mdash; then measure what it saved.</h1>
+    <h1>I build systems that turn <span class="hl">manual work</span> into automation, then measure what it saved.</h1>
     <p class="hero-sub">
-      Two years shipping production software at JPMorgan Chase, now an MSE student at Penn. Below: two real
-      case studies with real numbers, and a working interactive demo you can actually click on.
+      Two years shipping production software at JPMorgan Chase, now an MSE student at Penn. Below: four
+      projects with real numbers, and live demos you can click on.
     </p>
     <div class="hero-actions">
       <a href="#work" class="btn btn-primary">See the case studies</a>
@@ -67,10 +66,9 @@
       <div class="section-head">
         <div>
           <p class="section-kicker">Selected work</p>
-          <h2>Three projects, worth the deeper read</h2>
+          <h2>Four projects, worth the deeper read</h2>
         </div>
-        <p class="section-sub">Full write-ups of the three projects that best show how I actually work &mdash;
-          not just what I shipped, but the problem, the approach, and what it moved.</p>
+        <p class="section-sub">Full write-ups of the four projects that best show how I actually work, not just what I shipped, but the problem, the approach, and what it moved.</p>
       </div>
 
       <div class="case-grid">
@@ -92,7 +90,7 @@
           <span class="case-tag">LLM Tooling &middot; JPMorgan Chase</span>
           <h3>An ownership-hierarchy tool relationship teams could actually query</h3>
           <p>Private-equity ownership structures are deep and change constantly. I built a natural-language
-            tool that recalculates cascading value changes across every parent instantly &mdash; try a live
+            tool that recalculates cascading value changes across every parent instantly, try a live
             recreation of it right on this page.</p>
           <div class="case-metrics">
             <div><div class="case-metric-num">Multi-tier</div><div class="case-metric-label">ownership graphs</div></div>
@@ -113,6 +111,20 @@
             <div><div class="case-metric-num">8M</div><div class="case-metric-label">events diff-tested per run</div></div>
           </div>
           <span class="case-link">Read the write-up + open the demo <span class="arrow">&rarr;</span></span>
+        </a>
+
+        <a href="project-estately.html" class="case-card accent-coral">
+          <span class="case-tag">Applied ML &middot; Full stack &middot; Personal project</span>
+          <h3>Home-buying research for Bengaluru, with every model measured</h3>
+          <p>A from-scratch price model, a tool-using AI agent, retrieval over the RERA Act, and a sentiment model
+            fine-tuned from DistilBERT. Each one is compared against a simple baseline on held-out data, and the
+            limits are written down next to the results. The site is live.</p>
+          <div class="case-metrics">
+            <div><div class="case-metric-num">13.2%</div><div class="case-metric-label">price error, society known</div></div>
+            <div><div class="case-metric-num">88.2%</div><div class="case-metric-label">sentiment accuracy</div></div>
+            <div><div class="case-metric-num">20/24</div><div class="case-metric-label">RERA answers ranked first</div></div>
+          </div>
+          <span class="case-link">Read the write-up + open the site <span class="arrow">&rarr;</span></span>
         </a>
       </div>
     </div>
@@ -152,12 +164,6 @@
             monthly Bixby users.</p>
         </div>
         <div class="work-card">
-          <h4>Estately</h4>
-          <span class="work-tag">Personal project</span>
-          <p>Real-estate aggregation platform for Bangalore using sentiment analysis to forecast price trends
-            and generate area-growth heat maps.</p>
-        </div>
-        <div class="work-card">
           <h4>Padh.AI</h4>
           <span class="work-tag">2nd place, JPMorgan Code for Good Hackathon</span>
           <p>Matched NGO mentors and mentees with integrated YouTube/WhatsApp outreach and live video
@@ -184,7 +190,7 @@
             <span class="timeline-org">University of Pennsylvania</span>
             <ul class="timeline-points">
               <li>Coursework: Machine Learning, Artificial Intelligence, Database and Information Systems.</li>
-              <li>Teaching Assistant, Discrete Math for Computer and Information Science.</li>
+              <li>Teaching Assistant for Discrete Math (Fall 2026), and for Databases and Advanced Java (Spring 2027).</li>
             </ul>
           </div>
         </div>
@@ -195,7 +201,7 @@
             <div class="timeline-role">Software Analyst, Full-Time</div>
             <span class="timeline-org">JPMorgan Chase &amp; Co.</span>
             <ul class="timeline-points">
-              <li>See the migration case study above for the full story &mdash; cost-center migration, AI chatbot, AWS ECS migration, GBIQ/CBCMP, Confluence RAG assistant, PII masking pipeline.</li>
+              <li>See the migration case study above for the full story: cost-center migration, AI chatbot, AWS ECS migration, GBIQ/CBCMP, Confluence RAG assistant, PII masking pipeline.</li>
               <li>Competed in internal hackathons, mentored incoming SWE Program graduates, hosted Innovation Week and ProdCon.</li>
             </ul>
           </div>
@@ -207,7 +213,7 @@
             <div class="timeline-role">Software Engineering Intern</div>
             <span class="timeline-org">JPMorgan Chase &amp; Co.</span>
             <ul class="timeline-points">
-              <li>Built the LLM-powered ownership-hierarchy tool &mdash; full case study above, with a live demo.</li>
+              <li>Built the LLM-powered ownership-hierarchy tool, full case study above, with a live demo.</li>
             </ul>
           </div>
         </div>
@@ -229,7 +235,7 @@
             <div class="timeline-role">Intern</div>
             <span class="timeline-org">Samsung Research</span>
             <ul class="timeline-points">
-              <li>Sports NLP capsule for Bixby &mdash; +20% query-processing accuracy for 500K+ monthly users.</li>
+              <li>Sports NLP capsule for Bixby: +20% query-processing accuracy for 500K+ monthly users.</li>
             </ul>
           </div>
         </div>
@@ -257,7 +263,7 @@
       <div class="skills-row">
         <span class="pill">Java</span><span class="pill">Python</span><span class="pill">C++</span>
         <span class="pill">SQL</span><span class="pill">JavaScript</span>
-        <span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">Keras</span>
+        <span class="pill">scikit-learn</span><span class="pill">Hugging Face</span><span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">Keras</span>
         <span class="pill">BERT</span><span class="pill">LSTM</span><span class="pill">spaCy</span>
         <span class="pill">NLTK</span><span class="pill">Pandas</span><span class="pill">NumPy</span>
         <span class="pill">AWS (S3, ECS, Glue, Lambda)</span><span class="pill">Apache Spark</span>
@@ -282,7 +288,7 @@
 </main>
 
 <footer class="footer">
-  <p>Built by Kushal, with Claude.</p>
+  <p>Kushal Kumar Potta &middot; <a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></p>
 </footer>
 
 </body>

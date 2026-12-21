@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kushal Kumar Potta — Migration &amp; Automation Case Study</title>
+<title>Kushal Kumar Potta | Migration &amp; Automation Case Study</title>
 <meta name="description" content="How Kushal Kumar Potta automated a 4-million-record bank consolidation at JPMorgan Chase with Airflow, an AI chatbot, and a RAG assistant." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,7 @@
     <a href="index.html" class="nav-brand">Kushal Kumar Potta</a>
     <div class="nav-links">
       <a href="index.html#work">Work</a>
-      <a href="projects-tesla.html">Projects</a>
-      <a href="projects-infra.html">Infra Projects</a>
+      <a href="project-estately.html">Estately</a>
       <a href="project-lob-engine.html">Matching Engine</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#contact" class="nav-cta">Contact</a>
@@ -41,7 +40,7 @@
 
   <div class="case-block">
     <h2>The problem</h2>
-    <p>CB was consolidating into CIB &mdash; a reorganization
+    <p>CB was consolidating into CIB, a reorganization
       that touched roughly four million cost centers spread across multiple environments. Beyond the raw
       migration, two second-order problems showed up immediately: Finance had no way to check migration status
       without pinging an engineer directly, and the team's documentation had grown into a Confluence space so
@@ -54,10 +53,10 @@
       a 7-layer Python rule engine, Databricks for batch processing, then my validation layer. The validation
       layer is the part I am proudest of.</p>
     <p><strong>An AI-agent chatbot for migration status.</strong> Finance no longer needed to file a request
-      and wait &mdash; the chatbot gave instant, consolidated status lookups on demand, replacing a manual
+      and wait, the chatbot gave instant, consolidated status lookups on demand, replacing a manual
       process that didn't scale with four million records in flight.</p>
     <p><strong>A RAG assistant over the team's Confluence space.</strong> Crawled and chunked every page,
-      embedded the chunks, and served natural-language Q&amp;A over the result &mdash; so "where's the doc on
+      embedded the chunks, and served natural-language Q&amp;A over the result, so "where's the doc on
       X" became a question you could just ask, instead of a hallway conversation.</p>
     <p><strong>Infrastructure work alongside the migration:</strong></p>
     <ul>
@@ -67,13 +66,13 @@
       <li>Designed an end-to-end Java service (controller/service/repository layers, token-based
         client-to-client auth) consolidating two legacy profitability applications into GBIQ, and separately
         built a CBCMP profitability report and ETL pipeline reconciling post-merger data.</li>
-      <li>Engineered a PII data-masking pipeline &mdash; field-level redaction plus SHA-based hashing, upgraded
-        over time from SHA-1 to SHA-2 to SHA-3 &mdash; run on every production-to-UAT refresh.</li>
+      <li>Engineered a PII data-masking pipeline with field-level redaction plus SHA-based hashing (upgraded
+        over time from SHA-1 to SHA-2 to SHA-3), run on every production-to-UAT refresh.</li>
     </ul>
     <div class="callout">
       The chatbot and the RAG assistant solved the same underlying problem in two different shapes: someone
       needs an answer that currently only exists in a person's head or a wall of documentation. That pattern
-      is why this site's own build process leaned on the same idea &mdash; grounding an assistant in a fixed
+      is why this site's own build process leaned on the same idea, grounding an assistant in a fixed
       body of content instead of a person's memory.
     </div>
   </div>
@@ -115,7 +114,7 @@
 </div>
 
 <footer class="footer">
-  <p>Built by Kushal, with Claude.</p>
+  <p>Kushal Kumar Potta &middot; <a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></p>
 </footer>
 
 </body>
