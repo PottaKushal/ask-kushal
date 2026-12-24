@@ -1,21 +1,18 @@
 # Kushal Kumar Potta: portfolio site
 
-An impact-led portfolio: a bold homepage that leads with numbers, deep-dive project pages, and live demos.
+A plain portfolio: who I am, what I built, and how each result was measured.
 No backend, no API keys, nothing to configure. Fully static.
 
 ## Pages
 
-- `index.html`: homepage with a hero and stat strip, four featured projects, a grid of smaller projects, an
-  experience and education timeline, skills, and contact.
-- `case-study-migration.html`: the JPMorgan cost-center migration, AI chatbot, Confluence RAG assistant and
-  infra work (AWS ECS, Airflow/EMR, S3, GBIQ/CBCMP, PII masking).
-- `case-study-hierarchy.html`: the Financial Sponsors ownership-hierarchy tool, with a live, click-to-edit
-  recreation of the interaction pattern.
-- `project-lob-engine.html`: the C++20 matching engine, with measured throughput, latency and testing.
-- `project-estately.html`: the Bengaluru home-buying site, with the price, sentiment and retrieval results.
-- `hierarchy.js`: the interactive demo logic (pure SVG and vanilla JS). All company names and values in it are
-  intentionally fictional; see the comment at the top of the file before changing them.
-- `styles.css`: the whole design system.
+- `index.html`: intro, BreakProof, experience, other projects, about, education, publications, contact.
+- `project-breakproof.html`: BreakProof write-up with results, what failed and the inference engine.
+- `project-estately.html`, `project-lob-engine.html`: project write-ups.
+- `case-study-migration.html`, `case-study-hierarchy.html`: JPMorgan work; the second has a live demo.
+- `styles.css`, `theme.js`: the design (dark by default, with a light switch).
+- `banner.js`: the original banner artwork, drawn on a canvas.
+- `resume.pdf`: web copy of the resume, without a phone number.
+- `photo.jpg` (optional): a square photo here appears beside the name on the homepage.
 
 ## Deploy steps (GitHub Pages)
 
@@ -24,7 +21,7 @@ configuration:
 
 1. `github.com/PottaKushal/ask-kushal` → **Settings** → **Pages**.
 2. Source: **Deploy from a branch** → branch `main`, folder `/ (root)` → **Save**.
-3. Your live URL (e.g. `pottakushal.github.io/ask-kushal`) updates automatically on every push to `main`.
+3. Your live URL (e.g. `kushalpotta.com`) updates automatically on every push to `main`.
 
 ## Testing locally
 
@@ -42,3 +39,6 @@ Then open `http://localhost:8000`. Check `index.html` and each project page, and
   built → Impact structure; keep that shape when you add detail.
 - **Colors/type/spacing**: everything lives in the `:root` variables at the top of `styles.css`.
 - **Hierarchy demo data**: `hierarchy.js`, the `tree` object near the top. Keep names obviously fictional.
+
+`experience-*.html` are the pages behind each entry in the homepage timeline.
+- `skyline.js`: the pixel skyline on the Penn page.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JPMorgan Chase | Kushal Kumar Potta</title>
+<meta name="description" content="Two and a half years: an internship, then two years as a software analyst on data, platforms and AI assistants." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14" />
+<script src="theme.js?v=14"></script>
+</head>
+<body>
+<header class="bartop"><div class="wrap">
+  <a class="name" href="index.html">Kushal Kumar Potta</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="mailto:kushalkumarpotta@gmail.com">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</div></header>
+<main class="wrap">
+<div class="case-hero"><div class="case-hero-inner">
+  <a href="index.html#about" class="back-link">&larr; Home</a>
+  <p class="label">Feb 2024 &ndash; Aug 2026 &middot; Bangalore</p>
+  <h1>JPMorgan Chase</h1>
+  <p class="intro">Two and a half years: an internship, then two years as a software analyst on data, platforms and AI assistants.</p>
+</div></div>
+<div class="case-body">
+<div class="case-block" id="ai">
+<h2>AI assistants and LLM tools</h2>
+<ul class="plain"><li>Built agent assistants with Azure OpenAI and OpenSearch that answer documentation and migration-status questions with cited sources. They ended the manual status requests and are still in use.</li><li>Evaluated the assistants on more than 10,000 questions.</li><li>As an intern, built a natural-language query tool over multi-tier ownership data for the Financial Sponsors group and deployed it on AWS SageMaker. <a href="case-study-hierarchy.html">Read about it and try a recreation</a>.</li></ul>
+</div>
+<div class="case-block" id="data">
+<h2>Data pipelines and migration</h2>
+<ul class="plain"><li>Took a ten-year-old profitability pipeline from 10.5 hours to about 6.5 by parallelizing Airflow steps and right-sizing EC2, cutting compute cost by 25% (about $10K a month), with outputs reconciled against the old pipeline.</li><li>Migrated about 4 million cost centers into the Corporate &amp; Investment Bank with no record lost or duplicated, replacing 120 million comparisons with about 160 batch checks. <a href="case-study-migration.html">Read the case study</a>.</li><li>Built an ETL pipeline to reconcile data after a merger, and a Spark tool for exploring investor portfolio hierarchies.</li><li>Automated recalculation through the ownership hierarchy when one investment changed, and built views for analysts to see it.</li></ul>
+</div>
+<div class="case-block">
+<h2>Services and cloud</h2>
+<ul class="plain"><li>Designed a Java Spring Boot REST service that merged two legacy profitability apps into Global Banking IQ, with a layered design and token-based authentication.</li><li>Moved a legacy app to AWS ECS on Java 17, cutting report generation time by 60%, and made transfers of 5GB and more 25% faster with S3 multipart uploads.</li><li>Protected customer data by automating masking on each production-to-UAT refresh and upgrading hashing from SHA-1 to SHA-3.</li></ul>
+</div>
+<div class="case-block">
+<h2>What I took from it</h2>
+<p>At a bank, people need to be able to check what you tell them. Our assistants showed their sources, and the migration was compared against the old system before anyone signed it off. I try to build my own projects the same way.</p>
+</div>
+
+</div>
+</main>
+<div style="height:96px"></div>
+<footer><div class="wrap" style="padding-bottom:8px"><div class="row">
+  <span>&copy; 2026 Kushal Kumar Potta</span>
+  <span><a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></span>
+</div></div></footer>
+<div style="height:40px"></div>
+
+</body>
+</html>

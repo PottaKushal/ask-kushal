@@ -7,53 +7,47 @@
 <meta name="description" content="How Kushal Kumar Potta built an LLM-powered ownership-hierarchy tool at JPMorgan Chase, with a live, interactive recreation you can try." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14" />
+<script src="theme.js?v=14"></script>
 </head>
 <body>
+<header class="bartop"><div class="wrap">
+  <a class="name" href="index.html">Kushal Kumar Potta</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="mailto:kushalkumarpotta@gmail.com">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</div></header>
+<main class="wrap">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">Kushal Kumar Potta</a>
-    <div class="nav-links">
-      <a href="index.html#work">Work</a>
-      <a href="project-estately.html">Estately</a>
-      <a href="project-lob-engine.html">Matching Engine</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact" class="nav-cta">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="case-hero">
+<div class="case-hero">
   <div class="case-hero-inner">
-    <a href="index.html#work" class="back-link">&larr; Back to portfolio</a>
-    <p class="eyebrow" style="color: var(--accent2);">LLM Tooling &middot; JPMorgan Chase &middot; Financial Sponsors &middot; Feb &ndash; Jul 2024</p>
-    <h1>An ownership-hierarchy tool relationship teams could actually query</h1>
-    <p class="role-line">Software Engineering Intern. Financial Sponsors covers private-equity-owned clients,
-      whose ownership structures are deep, multi-tier, and constantly shifting. I built a tool that answers
-      questions about them in plain language and recalculates the whole tree the instant something changes.</p>
+    <a href="index.html#work" class="back-link">&larr; Home</a>
+    <p class="eyebrow">LLM Tooling &middot; JPMorgan Chase &middot; Financial Sponsors &middot; Feb &ndash; Jul 2024</p>
+    <h1>Asking questions about who owns what</h1>
+    <p class="intro">Software Engineering Intern at JPMorgan Chase, working with the Financial Sponsors group.</p>
+    <div class="slide"><div><h3>Problem</h3><p>Private-equity clients own companies that own other companies. Changing one company&rsquo;s value changes the totals above it.</p></div><div><h3>What I did</h3><p>I built a tool that takes questions in plain English and recalculates the whole ownership tree.</p></div><div><h3>Result</h3><p>Teams no longer had to trace the changes through the layers <b>by hand</b>.</p></div></div>
   </div>
-</header>
+</div>
 
 <div class="case-body">
 
   <div class="case-block">
     <h2>The problem</h2>
-    <p>A private-equity sponsor's portfolio isn't a flat list, it's a tree of holding companies,
-      sub-holdings, and operating entities, several layers deep. When one investment's value changes, that
-      change ripples upward through every parent above it. Relationship teams needed a way to see that ripple
-      instantly and ask questions about the structure in plain language, instead of manually tracing a
-      spreadsheet every time something moved.</p>
-  </div>
+<p>A private-equity firm owns companies that own other companies, several layers deep. When the value of one changes, every company above it changes too.</p>
+<p>The teams who look after these clients had to trace that by hand.</p>
+</div>
 
   <div class="case-block">
     <h2>What I built</h2>
     <p>A Python tool with LLM-powered natural-language querying that visualizes multi-tier parent-child
       ownership structures. Change one investment's value, and the tool automatically recalculates every
-      cascading shift up the hierarchy, giving relationship teams instant clarity on portfolio-wide
-      impact instead of a manual re-trace.</p>
-    <div class="callout coral">
+      cascading shift up the hierarchy, so relationship teams see the effect across the portfolio without retracing it by hand.</p>
+    <div class="callout">
       Try a simplified, from-scratch recreation of the actual interaction pattern below, built for this
       site, not the original JPMorgan tool. All company names and figures in the demo are entirely fictional.
     </div>
@@ -61,15 +55,15 @@
 
   <div class="case-block">
     <h2>Try it live</h2>
-    <p>Click any blue-bordered leaf box to change its value, and watch every parent total above it
+    <p>Click any dark-bordered leaf box to change its value, and watch every parent total above it
       recalculate with an animated cascade.</p>
     <div id="hierarchy-root" class="hierarchy-card"></div>
   </div>
 
   <div class="case-block">
-    <h2>Why it mattered</h2>
+    <h2>What changed for the teams</h2>
     <ul>
-      <li>Relationship teams got instant, portfolio-wide clarity on impact instead of manually re-tracing a
+      <li>Relationship teams could see the effect across the portfolio at once instead of manually re-tracing a
         hierarchy every time an investment changed.</li>
       <li>Natural-language querying meant the tool didn't require knowing the exact structure of the
         underlying data to get an answer, a pattern that shows up again in the Confluence RAG assistant
@@ -77,16 +71,21 @@
     </ul>
   </div>
 
-  <div class="case-block">
-    <a href="index.html#work" class="btn btn-ghost">&larr; Back to all work</a>
+  <div class="case-block actions">
+    <a href="index.html#work">&larr; Home</a>
   </div>
 
 </div>
 
-<footer class="footer">
-  <p>Kushal Kumar Potta &middot; <a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></p>
-</footer>
+</main>
+<div style="height:96px"></div>
+<footer><div class="wrap" style="padding-bottom:8px"><div class="row">
+  <span>&copy; 2026 Kushal Kumar Potta</span>
+  <span><a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></span>
+</div></div></footer>
+<div style="height:40px"></div>
 
-<script src="hierarchy.js"></script>
+<script src="hierarchy.js?v=14"></script>
+
 </body>
 </html>

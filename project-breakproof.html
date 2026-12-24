@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BreakProof | Kushal Kumar Potta</title>
+<meta name="description" content="BreakProof: an LLM agent that explains ledger breaks and proves each fix, with fine-tuning, evals and a C++ inference engine." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14" />
+<script src="theme.js?v=14"></script>
+</head>
+<body>
+<header class="bartop"><div class="wrap">
+  <a class="name" href="index.html">Kushal Kumar Potta</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="mailto:kushalkumarpotta@gmail.com">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="case-hero"><div class="case-hero-inner">
+  <a class="back-link" href="index.html">&larr; Home</a>
+  <p class="eyebrow">Personal project &middot; LLM agent, fine-tuning, inference</p>
+  <h1>BreakProof: why don&rsquo;t these books match?</h1>
+    <p class="intro">An AI agent that finds the reason, suggests a fix, and has the fix checked.</p>
+    <div class="slide"><div><h3>Problem</h3><p>A company&rsquo;s payment records and its report show different amounts. Someone has to dig through records to find out why.</p></div><div><h3>What I did</h3><p>I built an agent that searches the records and suggests a fix. Code then checks the fix, and a person makes the final call.</p></div><div><h3>Result</h3><p>The fine-tuned model got <b>94.0%</b> of 400 made-up breaks right. Fixed rules got <b>80.8%</b>. I have since made the test harder and have not re-run the model on it.</p></div></div>
+  <div class="actions"><a href="https://github.com/PottaKushal/breakproof">Code on GitHub</a></div>
+</div></div>
+
+<div class="case-body">
+
+  <div class="case-block">
+    <h2>The problem</h2>
+<p>A company keeps a record of each payment. A separate report shows the same payments in dollars. The two should agree.</p>
+<p>When they don&rsquo;t, the reason might be a payment entered twice or not at all, a plus that became a minus, the exchange rate of the wrong day, or the wrong account. Sometimes a document explains the gap, and sometimes nothing does.</p>
+<div class="exhibit">
+  <div class="bar"><span>One example from the tests</span><span> 3 March 2026</span></div>
+  <div class="ledgers">
+    <div><div class="k">The original record</div><div class="amt">&euro;32,702.74</div><div class="sm">service charge<br>rate that day 1.128399<br>should report $36,901.74</div></div>
+    <div><div class="k">The dollar report</div><div class="amt bad">$35,748.25</div><div class="sm">account R-PAYABLES<br>date 2026-03-03<br>off by &minus;$1,153.49</div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>What it found</b><span>The report used <i>the rate of 2 March (1.093127)</i>, which is the wrong day</span></div>
+    <div class="step"><b>Suggested fix</b><span>report $36,901.74 at the 3 March rate</span></div>
+    <div class="step"><b>The check</b><span>The mistake explains the number, so it goes to a person to approve.</span></div>
+  </div>
+</div>
+    
+  </div>
+
+  <div class="case-block">
+    <h2>What I built</h2>
+    <ul>
+      <li>An agent that can search the records and documents (keyword search, BM25) and call tools. The tools also work over MCP.</li>
+      <li>A check written in ordinary code. It rejects a fix unless a known kind of mistake explains the number in the report.</li>
+      <li>A generator that makes up test ledgers, including misleading documents and trick cases.</li>
+      <li>A small open model (Qwen3-1.7B) that I fine-tuned with LoRA to use the tools.</li>
+      <li>My own program in C++ that runs the model.</li>
+    </ul>
+    <p class="fineprint">All the data is made up by the code. None of it comes from a real company.</p>
+  </div>
+
+  <div class="case-block" id="measured">
+    <h2>How well it works</h2>
+    <p>Every method is tested on cases it has not seen. The model before fine-tuning was only run on the first 120 breaks. &ldquo;Resolved&rdquo; means it did the right thing with a case. &ldquo;Wrong actions&rdquo; is how often something it did was wrong.</p>
+    <div class="table-scroll"><table>
+<thead><tr><th>First test set, 400 breaks</th><th>Resolved</th><th>Wrong actions</th></tr></thead>
+<tbody>
+<tr><td>Rules only</td><td>80.8%</td><td>9.5%</td></tr>
+<tr><td>Qwen3-1.7B with LoRA fine-tuning</td><td><strong>94.0%</strong></td><td><strong>6.3%</strong></td></tr>
+</tbody></table></div>
+    <p class="fineprint">This was my first, easier test. The model before fine-tuning solved 19.2% of 120 breaks, or 45.0% when the instructions were spelled out.</p>
+    <div class="note"><strong>Where it failed.</strong> Cases with no explanation should go to a person. The fine-tuned model did that only 12.5% of the time and made up a fix for the rest, and my check let those through.</div>
+    <p>So I made the check stricter, let the computer do the currency math instead of the model, and added harder trick cases, such as a fee notice that quotes the wrong fee.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Stricter second version</th><th>Resolved</th><th>Wrong actions</th></tr></thead>
+      <tbody>
+        <tr><td>Rules only, 2,000 breaks</td><td>80.8%</td><td>8.9%</td></tr>
+        <tr><td>Untrained Qwen3-1.7B, first 120 breaks</td><td>32.5%</td><td>50.0%</td></tr>
+        <tr><td>Qwen3-1.7B with LoRA</td><td colspan="2">not measured yet</td></tr>
+      </tbody></table></div>
+    <p class="fineprint">The two versions are different tests, so their scores should not be compared.</p>
+  </div>
+
+  <div class="case-block">
+    <h2>The inference engine</h2>
+    <p>I wrote this to learn what it really takes to run a model. At full precision it wrote the same 24 tokens (word pieces) as Hugging Face, the usual library, and it is still slower.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Mode</th><th>Read prompt</th><th>Write 24 tokens</th><th>Matching tokens</th></tr></thead>
+      <tbody>
+        <tr><td>Hugging Face float32</td><td>23.3 s</td><td>10.7 s</td><td>reference</td></tr>
+        <tr><td>Engine float32</td><td>43.4 s</td><td>14.0 s</td><td>24 of 24</td></tr>
+        <tr><td>Engine int8 weights</td><td>29.2 s</td><td>6.1 s</td><td>4 of 24</td></tr>
+      </tbody></table></div>
+    <p class="fineprint">Qwen3-1.7B on a Colab CPU with 2 threads, 361-token prompt, single run. Indicative, not a
+      benchmark. Matching tokens counts up to the first difference.</p>
+    <p>Changing how it does the matrix math made it read a prompt 3 times faster than my first version. The compressed (int8) mode is faster to write, but its output stops matching after 4 tokens, so I don&rsquo;t use it.</p>
+  </div>
+
+  <div class="case-block">
+    <h2>What it can&rsquo;t do yet</h2>
+<ul class="plain">
+<li>The data is made up, and real books are messier.</li>
+<li>The check cannot tell whether a document means the report was right all along.</li>
+<li>Next: test the fine-tuned model on the harder cases, make my C++ program faster and build a demo.</li>
+</ul>
+</div>
+
+</div>
+
+</main>
+<div style="height:96px"></div>
+<footer><div class="wrap" style="padding-bottom:8px"><div class="row">
+  <span>&copy; 2026 Kushal Kumar Potta</span>
+  <span><a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></span>
+</div></div></footer>
+<div style="height:40px"></div>
+
+</body>
+</html>

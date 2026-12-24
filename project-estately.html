@@ -7,53 +7,36 @@
 <meta name="description" content="Estately: a Bengaluru home-buying site by Kushal Kumar Potta with a from-scratch price model, a tool-using AI agent, retrieval over RERA text, a fine-tuned sentiment model and a neighbourhood heat map. Live demo and measured results." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css" />
-<style>
-  /* ---------- Page-specific: project-estately ---------- */
-  .nav-links a.nav-active { color: var(--accent); }
-  .hero-actions-inline { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
-  .table-scroll { overflow-x: auto; border: 1px solid var(--card-border); border-radius: var(--radius-sm); margin: 18px 0 10px; }
-  .results { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-  .results th, .results td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
-  .results th:first-child, .results td:first-child { text-align: left; white-space: normal; min-width: 190px; }
-  .results th { color: var(--text-faint); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  .results td { color: var(--text-dim); }
-  .results tr:last-child td { border-bottom: 0; }
-  .results td strong { color: var(--accent); }
-  .fineprint { color: var(--text-faint); font-size: 0.85rem; }
-  .case-block code { font-size: 0.9em; color: var(--text); background: var(--card); padding: 1px 6px; border-radius: 5px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14" />
+<script src="theme.js?v=14"></script>
 </head>
 <body>
+<header class="bartop"><div class="wrap">
+  <a class="name" href="index.html">Kushal Kumar Potta</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="mailto:kushalkumarpotta@gmail.com">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</div></header>
+<main class="wrap">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">Kushal Kumar Potta</a>
-    <div class="nav-links">
-      <a href="index.html#work">Work</a>
-      <a href="project-estately.html" class="nav-active" aria-current="page">Estately</a>
-      <a href="project-lob-engine.html">Matching Engine</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact" class="nav-cta">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="case-hero">
+<div class="case-hero">
   <div class="case-hero-inner">
-    <a href="index.html#work" class="back-link">&larr; Back to portfolio</a>
+    <a href="index.html#work" class="back-link">&larr; Home</a>
     <p class="eyebrow">Personal project &middot; Applied ML &middot; Full stack</p>
-    <h1>Estately: home-buying research for Bengaluru, with every model measured</h1>
-    <p class="role-line">A fair-price estimate, a rating you can take apart, a neighbourhood heat map and an
-      assistant that answers from the site's own data. The models run in the browser, and each one is compared
-      against a simple baseline on held-out data.</p>
+    <h1>Estately: is this home priced fairly?</h1>
+    <p class="intro">A website for people buying a home in Bengaluru.</p>
+    <div class="slide"><div><h3>Problem</h3><p>If you are buying a home in Bengaluru, it is hard to tell whether the asking price is fair.</p></div><div><h3>What I did</h3><p>I built a website that estimates a fair price and answers questions about the property law (RERA). I wrote the price model myself.</p></div><div><h3>Result</h3><p>The model on the site had a typical (median) price error of <b>16.2%</b> on test listings. A simpler model did better on that measure, at <b>14.7%</b>.</p></div></div>
     <div class="hero-actions-inline">
-      <a href="https://pottakushal.github.io/estately/" class="btn btn-primary" target="_blank" rel="noopener">Open the live site</a>
-      <a href="https://github.com/PottaKushal/estately" class="btn btn-ghost" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="https://pottakushal.github.io/estately/" target="_blank" rel="noopener">Open the live site</a>
+      <a href="https://github.com/PottaKushal/estately" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
   </div>
-</header>
+</div>
 
 <div class="case-body">
 
@@ -72,41 +55,38 @@
         <div class="impact-num">81.5%</div>
         <div class="impact-label">accuracy of the logistic regression I wrote from scratch, which the site runs</div>
       </div>
-      <div class="impact-item coral">
+      <div class="impact-item">
         <div class="impact-num">79.9%</div>
         <div class="impact-label">of test listings fell inside the 80% price range the model reports</div>
       </div>
-      <div class="impact-item coral">
+      <div class="impact-item">
         <div class="impact-num">20 / 24</div>
         <div class="impact-label">questions where the right RERA passage ranked first (23 in the top three)</div>
       </div>
-      <div class="impact-item coral">
+      <div class="impact-item">
         <div class="impact-num">22 / 30</div>
         <div class="impact-label">agent evaluation questions passed on the first run, before fixes</div>
       </div>
     </div>
-    <p class="fineprint" style="margin-top:16px">Price model on 1,793 held-out listings; sentiment on 1,419 held-out
+    <p class="fineprint">Price model on 1,793 held-out listings; sentiment on 1,419 held-out
       headlines. Listing data is asking prices from about 2019, not sale prices, and outliers were removed from the
       test set too, so real-world error is likely higher.</p>
   </div>
 
   <div class="case-block">
     <h2>The problem</h2>
-    <p>Buying a home in Bengaluru means comparing listings with no easy way to tell whether an asking price is
-      fair, which area is improving, or what the rules actually say. I wanted one place that answers those
-      questions and shows how sure it is.</p>
-    <p>I also wanted a project where each model had to beat something simple, and where the limits were written
-      down next to the results.</p>
-  </div>
+<p>Home listings show an asking price, but not whether it is a fair one. It is also hard to tell how an area compares with others, or what the law says.</p>
+<p>I wanted one site for those questions, and I wanted each model on it compared against something simpler.</p>
+</div>
 
   <div class="case-block">
     <h2>What I built</h2>
-    <p><strong>A price model written from scratch.</strong> Gradient-boosted regression trees in standard-library
+    <p><strong>My own price model.</strong> Gradient-boosted regression trees in standard-library
       Python, exported to JSON and run in the browser. It predicts log price per square foot, with location
       target-encoded out of fold so a row never sees its own price. Depth and leaf size were chosen on validation,
       and the page shows an 80% range that held up on the test set.</p>
     <div class="table-scroll">
-      <table class="results">
+      <table >
         <thead><tr><th>Model (1,793 test listings)</th><th>Median error</th><th>Within 15%</th><th>R&sup2; (log)</th></tr></thead>
         <tbody>
           <tr><td>Area median</td><td>17.6%</td><td>45.0%</td><td>0.27</td></tr>
@@ -121,14 +101,14 @@
       results. The API key stays on a small server. Without a key the site falls back to a rule-based assistant. A
       30-question evaluation scores tool choice, expected facts and unsupported rupee figures. Safety and crime
       questions are refused in code, because there is no data behind them.</p>
-    <p><strong>Retrieval over real text.</strong> Okapi BM25 over 18 passages from the RERA Act, 2016 and notes on
+    <p><strong>Searching the actual law.</strong> Okapi BM25 over 18 passages from the RERA Act, 2016 and notes on
       how the site works, with the agent citing what it used. It is keyword search, not embeddings, and I measured
       it on questions written before I looked at the results.</p>
-    <p><strong>Sentiment, twice.</strong> A logistic regression trained from scratch on 9,460 financial headlines runs
+    <p><strong>Reading headlines, two ways.</strong> A logistic regression trained from scratch on 6,622 of 9,460 financial headlines runs
       in the browser. A DistilBERT fine-tuned on the same split in a free Colab notebook scores higher, and the
       confusion matrix is in the repository.</p>
     <div class="table-scroll">
-      <table class="results">
+      <table >
         <thead><tr><th>Model (1,419 test headlines)</th><th>Accuracy</th><th>Macro F1</th></tr></thead>
         <tbody>
           <tr><td>Majority class</td><td>36.2%</td><td>0.18</td></tr>
@@ -143,14 +123,13 @@
   </div>
 
   <div class="case-block">
-    <h2>Two decisions worth explaining</h2>
+    <h2>Two choices I made</h2>
     <div class="callout">
-      <strong>The weaker price model is the one on the site.</strong> Knowing the building society cuts error
+      <strong>The weaker price model is the one on the site.</strong> My boosted trees fit the overall spread of prices better than the simpler ridge model (R&sup2; 0.61 against 0.56), but their typical error is higher. Knowing the building society cuts error
       from 16.2% to 13.2%, but the site does not ask users for it, so it ships the model trained without it. I
       also added the society feature after a first look at test results, and the write-up says so.
     </div>
-    <p style="margin-top:18px"></p>
-    <div class="callout coral">
+        <div class="callout">
       <strong>The better sentiment model is not on the site.</strong> DistilBERT is 6.7 points more accurate, but
       it cannot run in a static page without a server or a large download. The small model stays, and the
       comparison is reported next to it.
@@ -166,17 +145,21 @@
       agent needs the server.</p>
   </div>
 
-  <div class="case-block">
-    <a href="https://pottakushal.github.io/estately/" class="btn btn-primary" target="_blank" rel="noopener">Open the live site</a>
-    <a href="https://github.com/PottaKushal/estately" class="btn btn-ghost" target="_blank" rel="noopener">Source on GitHub</a>
-    <a href="index.html#work" class="btn btn-ghost">&larr; Back to all work</a>
+  <div class="case-block actions">
+    <a href="https://pottakushal.github.io/estately/" target="_blank" rel="noopener">Open the live site</a>
+    <a href="https://github.com/PottaKushal/estately" target="_blank" rel="noopener">Source on GitHub</a>
+    <a href="index.html#work">&larr; Home</a>
   </div>
 
 </div>
 
-<footer class="footer">
-  <p>Kushal Kumar Potta &middot; <a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></p>
-</footer>
+</main>
+<div style="height:96px"></div>
+<footer><div class="wrap" style="padding-bottom:8px"><div class="row">
+  <span>&copy; 2026 Kushal Kumar Potta</span>
+  <span><a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></span>
+</div></div></footer>
+<div style="height:40px"></div>
 
 </body>
 </html>

@@ -7,61 +7,56 @@
 <meta name="description" content="How Kushal Kumar Potta automated a 4-million-record bank consolidation at JPMorgan Chase with Airflow, an AI chatbot, and a RAG assistant." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14" />
+<script src="theme.js?v=14"></script>
 </head>
 <body>
+<header class="bartop"><div class="wrap">
+  <a class="name" href="index.html">Kushal Kumar Potta</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="mailto:kushalkumarpotta@gmail.com">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</div></header>
+<main class="wrap">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">Kushal Kumar Potta</a>
-    <div class="nav-links">
-      <a href="index.html#work">Work</a>
-      <a href="project-estately.html">Estately</a>
-      <a href="project-lob-engine.html">Matching Engine</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact" class="nav-cta">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="case-hero">
+<div class="case-hero">
   <div class="case-hero-inner">
-    <a href="index.html#work" class="back-link">&larr; Back to portfolio</a>
+    <a href="index.html#work" class="back-link">&larr; Home</a>
     <p class="eyebrow">AI &amp; Data Platform &middot; JPMorgan Chase &middot; Aug 2024 &ndash; Aug 2026</p>
-    <h1>Automating a 4-million-record bank consolidation</h1>
-    <p class="role-line">Software Analyst, Full-Time. When Commercial Banking (CB) merged into Corporate and
-      Investment Banking (CIB), I designed the migration system and built two AI tools that permanently removed
-      manual lookup work for other teams.</p>
+    <h1>Moving four million cost centers</h1>
+    <p class="intro">Software Analyst at JPMorgan Chase, during the merger of Commercial Banking into the Corporate and Investment Bank.</p>
+    <div class="slide"><div><h3>Problem</h3><p>Two divisions of the bank were merging, and about four million cost centers had to move across without losing any.</p></div><div><h3>What I did</h3><p>I designed the migration system and its checks, and built an assistant that answers &ldquo;has mine moved yet?&rdquo;</p></div><div><h3>Result</h3><p><b>No record lost or duplicated.</b> People stopped asking engineers for status by hand.</p></div></div>
   </div>
-</header>
+</div>
 
 <div class="case-body">
 
   <div class="case-block">
     <h2>The problem</h2>
-    <p>CB was consolidating into CIB, a reorganization
-      that touched roughly four million cost centers spread across multiple environments. Beyond the raw
-      migration, two second-order problems showed up immediately: Finance had no way to check migration status
-      without pinging an engineer directly, and the team's documentation had grown into a Confluence space so
-      large that finding anything meant asking someone who'd been there long enough to remember where it was.</p>
-  </div>
+<p>Commercial Banking was merging into the Corporate and Investment Bank, and about four million cost centers had to move with it. A cost center is the code the bank uses to track where money is spent.</p>
+<p>Two other problems came with the move. Finance could only check on a cost center by asking an engineer, and the team&rsquo;s notes had grown so large that nobody new could find anything.</p>
+</div>
 
   <div class="case-block">
     <h2>What I built</h2>
     <p><strong>The migration system.</strong> I designed the migration system: Airflow-orchestrated batches,
-      a 7-layer Python rule engine, Databricks for batch processing, then my validation layer. The validation
-      layer is the part I am proudest of.</p>
-    <p><strong>An AI-agent chatbot for migration status.</strong> Finance no longer needed to file a request
+      a 7-layer Python rule engine, Databricks for batch processing, then my validation layer.</p>
+    <p><strong>A chatbot for migration status.</strong> Finance no longer needed to file a request
       and wait, the chatbot gave instant, consolidated status lookups on demand, replacing a manual
       process that didn't scale with four million records in flight.</p>
-    <p><strong>A RAG assistant over the team's Confluence space.</strong> Crawled and chunked every page,
+    <p><strong>An assistant that searches the team's Confluence space.</strong> Crawled and chunked the pages,
       embedded the chunks, and served natural-language Q&amp;A over the result, so "where's the doc on
       X" became a question you could just ask, instead of a hallway conversation.</p>
     <p><strong>Infrastructure work alongside the migration:</strong></p>
     <ul>
       <li>Migrated a legacy application to AWS ECS on Java 17.</li>
-      <li>Streamlined Airflow DAGs' EMR usage to cut per-run compute cost.</li>
+      <li>Cut a 10-year-old profitability pipeline from 10.5 to about 6.5 hours by parallelizing Airflow steps and
+        right-sizing EC2 instances.</li>
       <li>Sped up 5GB+ transfers with an S3 multipart upload strategy.</li>
       <li>Designed an end-to-end Java service (controller/service/repository layers, token-based
         client-to-client auth) consolidating two legacy profitability applications into GBIQ, and separately
@@ -69,12 +64,6 @@
       <li>Engineered a PII data-masking pipeline with field-level redaction plus SHA-based hashing (upgraded
         over time from SHA-1 to SHA-2 to SHA-3), run on every production-to-UAT refresh.</li>
     </ul>
-    <div class="callout">
-      The chatbot and the RAG assistant solved the same underlying problem in two different shapes: someone
-      needs an answer that currently only exists in a person's head or a wall of documentation. That pattern
-      is why this site's own build process leaned on the same idea, grounding an assistant in a fixed
-      body of content instead of a person's memory.
-    </div>
   </div>
 
   <div class="case-block">
@@ -90,11 +79,11 @@
       </div>
       <div class="impact-item">
         <div class="impact-num">~$10K/mo</div>
-        <div class="impact-label">saved by streamlining Airflow/EMR usage</div>
+        <div class="impact-label">saved on the profitability pipeline</div>
       </div>
       <div class="impact-item">
         <div class="impact-num">&minus;25%</div>
-        <div class="impact-label">EMR compute cost per run</div>
+        <div class="impact-label">compute cost of that pipeline</div>
       </div>
       <div class="impact-item">
         <div class="impact-num">+25%</div>
@@ -102,20 +91,24 @@
       </div>
       <div class="impact-item">
         <div class="impact-num">SHA-1&rarr;3</div>
-        <div class="impact-label">PII hashing upgraded firmwide over time</div>
+        <div class="impact-label">PII hashing upgraded over time</div>
       </div>
     </div>
   </div>
 
-  <div class="case-block">
-    <a href="index.html#work" class="btn btn-ghost">&larr; Back to all work</a>
+  <div class="case-block actions">
+    <a href="index.html#work">&larr; Home</a>
   </div>
 
 </div>
 
-<footer class="footer">
-  <p>Kushal Kumar Potta &middot; <a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></p>
-</footer>
+</main>
+<div style="height:96px"></div>
+<footer><div class="wrap" style="padding-bottom:8px"><div class="row">
+  <span>&copy; 2026 Kushal Kumar Potta</span>
+  <span><a href="mailto:kushalkumarpotta@gmail.com">kushalkumarpotta@gmail.com</a></span>
+</div></div></footer>
+<div style="height:40px"></div>
 
 </body>
 </html>

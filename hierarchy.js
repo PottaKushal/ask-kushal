@@ -96,7 +96,7 @@
     svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("width", "100%");
-    svg.style.minWidth = width + "px";
+    svg.style.minWidth = "600px";
     svg.style.display = "block";
     nodeEls = new Map();
 
@@ -117,7 +117,7 @@
           `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`
         );
         path.setAttribute("fill", "none");
-        path.setAttribute("stroke", "#2a3040");
+        path.setAttribute("stroke", "var(--rule)");
         path.setAttribute("stroke-width", "1.5");
         path.dataset.edgeFor = c.name;
         svg.appendChild(path);
@@ -135,8 +135,8 @@
       rect.setAttribute("width", NODE_W);
       rect.setAttribute("height", NODE_H);
       rect.setAttribute("rx", 10);
-      rect.setAttribute("fill", "#0e1119");
-      rect.setAttribute("stroke", node.editable ? "#38bdf8" : "#2a3040");
+      rect.setAttribute("fill", "var(--bg)");
+      rect.setAttribute("stroke", node.editable ? "var(--ink)" : "var(--rule)");
       rect.setAttribute("stroke-width", node.editable ? 1.5 : 1);
       g.appendChild(rect);
 
@@ -144,7 +144,7 @@
       name.textContent = node.name;
       name.setAttribute("x", 12);
       name.setAttribute("y", 24);
-      name.setAttribute("fill", "#e8eaf0");
+      name.setAttribute("fill", "var(--ink)");
       name.setAttribute("font-size", "12.5");
       name.setAttribute("font-family", "inherit");
       // simple truncation
@@ -155,7 +155,7 @@
       val.textContent = fmt(node.value);
       val.setAttribute("x", 12);
       val.setAttribute("y", 46);
-      val.setAttribute("fill", node.editable ? "#7dd3fc" : "#9aa1b2");
+      val.setAttribute("fill", node.editable ? "var(--ink)" : "var(--muted)");
       val.setAttribute("font-size", "15");
       val.setAttribute("font-weight", "700");
       val.setAttribute("font-family", "inherit");
@@ -167,7 +167,7 @@
         hintTxt.setAttribute("x", NODE_W - 10);
         hintTxt.setAttribute("y", 46);
         hintTxt.setAttribute("text-anchor", "end");
-        hintTxt.setAttribute("fill", "#656d80");
+        hintTxt.setAttribute("fill", "var(--muted)");
         hintTxt.setAttribute("font-size", "9.5");
         hintTxt.setAttribute("font-family", "inherit");
         g.appendChild(hintTxt);
@@ -188,9 +188,9 @@
     root.appendChild(svg);
 
     const caption = document.createElement("p");
-    caption.style.cssText = "color:#656d80;font-size:0.78rem;margin:14px 0 0;";
+    caption.style.cssText = "color:var(--muted);font-size:0.78rem;margin:14px 0 0;";
     caption.textContent =
-      "Blue-bordered boxes are editable leaf investments — change one and every parent total recalculates instantly. All names and figures here are entirely fictional, invented for this demo only.";
+      "Dark-bordered boxes are editable leaf investments — change one and every parent total recalculates instantly. All names and figures here are entirely fictional, invented for this demo only.";
     root.appendChild(caption);
   }
 
@@ -218,10 +218,10 @@
       if (!els) return;
       setTimeout(() => {
         els.val.textContent = fmt(node.value);
-        els.rect.setAttribute("stroke", "#4ade80");
+        els.rect.setAttribute("stroke", "var(--ink)");
         els.rect.setAttribute("stroke-width", "2");
         setTimeout(() => {
-          els.rect.setAttribute("stroke", node.editable ? "#38bdf8" : "#2a3040");
+          els.rect.setAttribute("stroke", node.editable ? "var(--ink)" : "var(--rule)");
           els.rect.setAttribute("stroke-width", node.editable ? "1.5" : "1");
         }, 500);
       }, i * 160);
