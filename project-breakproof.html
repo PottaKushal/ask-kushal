@@ -31,8 +31,8 @@
   <p class="eyebrow">Personal project &middot; LLM agent, fine-tuning, inference</p>
   <h1>BreakProof: why don&rsquo;t these books match?</h1>
     <p class="intro">An AI agent that finds the reason, suggests a fix, and has the fix checked.</p>
-    <div class="slide"><div><h3>Problem</h3><p>A company&rsquo;s payment records and its report show different amounts. Someone has to dig through records to find out why.</p></div><div><h3>What I did</h3><p>I built an agent that searches the records and suggests a fix. Code then checks the fix, and a person makes the final call.</p></div><div><h3>Result</h3><p>The fine-tuned model got <b>94.0%</b> of 400 made-up breaks right. Fixed rules got <b>80.8%</b>. I have since made the test harder and have not re-run the model on it.</p></div></div>
-  <div class="actions"><a href="https://github.com/PottaKushal/breakproof">Code on GitHub</a></div>
+    <div class="slide"><div><h3>Problem</h3><p>A company&rsquo;s payment records and its report show different amounts. Someone has to dig through records to find out why.</p></div><div><h3>What I did</h3><p>I built an agent that searches the records and suggests a fix. Code then checks the fix, and a person makes the final call.</p></div><div><h3>Result</h3><p>The fine-tuned model got <b>98.5%</b> of 400 made-up breaks right. Fixed rules got <b>78%</b>.</p></div></div>
+  <div class="actions"><a href="https://github.com/PottaKushal/breakproof">Code on GitHub</a> <a href="https://huggingface.co/PottaKushal/breakproof-qwen3-1.7b-dpo">Model on Hugging Face</a></div>
 </div></div>
 
 <div class="case-body">
@@ -62,7 +62,7 @@
       <li>An agent that can search the records and documents (keyword search, BM25) and call tools. The tools also work over MCP.</li>
       <li>A check written in ordinary code. It rejects a fix unless a known kind of mistake explains the number in the report.</li>
       <li>A generator that makes up test ledgers, including misleading documents and trick cases.</li>
-      <li>A small open model (Qwen3-1.7B) that I fine-tuned with LoRA to use the tools.</li>
+      <li>A small open model (Qwen3-1.7B) that I fine-tuned with LoRA and then DPO to use the tools.</li>
       <li>My own program in C++ that runs the model.</li>
     </ul>
     <p class="fineprint">All the data is made up by the code. None of it comes from a real company.</p>
@@ -70,24 +70,17 @@
 
   <div class="case-block" id="measured">
     <h2>How well it works</h2>
-    <p>Every method is tested on cases it has not seen. The model before fine-tuning was only run on the first 120 breaks. &ldquo;Resolved&rdquo; means it did the right thing with a case. &ldquo;Wrong actions&rdquo; is how often something it did was wrong.</p>
+    <p>Every method is tested on cases it has not seen. &ldquo;Resolved&rdquo; means it did the right thing with a case. &ldquo;Wrong actions&rdquo; is how often something it did was wrong.</p>
     <div class="table-scroll"><table>
-<thead><tr><th>First test set, 400 breaks</th><th>Resolved</th><th>Wrong actions</th></tr></thead>
-<tbody>
-<tr><td>Rules only</td><td>80.8%</td><td>9.5%</td></tr>
-<tr><td>Qwen3-1.7B with LoRA fine-tuning</td><td><strong>94.0%</strong></td><td><strong>6.3%</strong></td></tr>
-</tbody></table></div>
-    <p class="fineprint">This was my first, easier test. The model before fine-tuning solved 19.2% of 120 breaks, or 45.0% when the instructions were spelled out.</p>
-    <div class="note"><strong>Where it failed.</strong> Cases with no explanation should go to a person. The fine-tuned model did that only 12.5% of the time and made up a fix for the rest, and my check let those through.</div>
-    <p>So I made the check stricter, let the computer do the currency math instead of the model, and added harder trick cases, such as a fee notice that quotes the wrong fee.</p>
-    <div class="table-scroll"><table>
-      <thead><tr><th>Stricter second version</th><th>Resolved</th><th>Wrong actions</th></tr></thead>
+      <thead><tr><th>400 breaks</th><th>Resolved</th><th>Wrong actions</th></tr></thead>
       <tbody>
-        <tr><td>Rules only, 2,000 breaks</td><td>80.8%</td><td>8.9%</td></tr>
-        <tr><td>Untrained Qwen3-1.7B, first 120 breaks</td><td>32.5%</td><td>50.0%</td></tr>
-        <tr><td>Qwen3-1.7B with LoRA</td><td colspan="2">not measured yet</td></tr>
+        <tr><td>Rules only</td><td>78.0%</td><td>9.9%</td></tr>
+        <tr><td>Qwen3-1.7B with LoRA</td><td>97.0%</td><td>3.6%</td></tr>
+        <tr><td>Qwen3-1.7B with LoRA and DPO</td><td><strong>98.5%</strong></td><td><strong>1.2%</strong></td></tr>
       </tbody></table></div>
-    <p class="fineprint">The two versions are different tests, so their scores should not be compared.</p>
+    <p class="fineprint">These are from one training run. Over eight runs, LoRA with DPO had a median of 97.8% resolved and ranged from 81.0% to 99.8%. The model before fine-tuning solved 32.5% of the first 120 breaks.</p>
+    <div class="note"><strong>Where it failed first.</strong> Cases with no explanation should go to a person. My first model did that only 12.5% of the time and made up a fix for the rest, and my check let those through.</div>
+    <p>So I made the check stricter, let the computer do the currency math instead of the model, added harder trick cases, such as a fee notice that quotes the wrong fee, and trained the model again. The numbers above are on that harder test.</p>
   </div>
 
   <div class="case-block">
@@ -102,7 +95,7 @@
       </tbody></table></div>
     <p class="fineprint">Qwen3-1.7B on a Colab CPU with 2 threads, 361-token prompt, single run. Indicative, not a
       benchmark. Matching tokens counts up to the first difference.</p>
-    <p>Changing how it does the matrix math made it read a prompt 3 times faster than my first version. The compressed (int8) mode is faster to write, but its output stops matching after 4 tokens, so I don&rsquo;t use it.</p>
+    <p>Changing how it does the matrix math made it read a prompt 3 times faster than my first version. In the compressed (int8) mode the output drifts from the full one over a long reply, but on the task it made the same decisions: the same totals on 400 breaks when I copied its rounding onto a GPU, and all 12 breaks I could check on the engine itself.</p>
   </div>
 
   <div class="case-block">
@@ -110,7 +103,8 @@
 <ul class="plain">
 <li>The data is made up, and real books are messier.</li>
 <li>The check cannot tell whether a document means the report was right all along.</li>
-<li>Next: test the fine-tuned model on the harder cases, make my C++ program faster and build a demo.</li>
+<li>Training does not come out the same every time, so one run can be much worse than the typical one.</li>
+<li>My C++ program still reads a prompt more slowly than llama.cpp does.</li>
 </ul>
 </div>
 

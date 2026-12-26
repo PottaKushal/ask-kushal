@@ -87,7 +87,7 @@
   <p class="badge">Featured project</p>
   <h2>BreakProof</h2>
   <p class="intro">An AI agent that finds out why two financial records don&rsquo;t match.</p>
-  <div class="slide"><div><h3>Problem</h3><p>A company&rsquo;s payment records and its report show different amounts. Someone has to dig through records to find out why.</p></div><div><h3>What I did</h3><p>I built an agent that searches the records and suggests a fix. Code then checks the fix, and a person makes the final call.</p></div><div><h3>Result</h3><p>The fine-tuned model got <b>94.0%</b> of 400 made-up breaks right. Fixed rules got <b>80.8%</b>. I have since made the test harder and have not re-run the model on it.</p></div></div>
+  <div class="slide"><div><h3>Problem</h3><p>A company&rsquo;s payment records and its report show different amounts. Someone has to dig through records to find out why.</p></div><div><h3>What I did</h3><p>I built an agent that searches the records and suggests a fix. Code then checks the fix, and a person makes the final call.</p></div><div><h3>Result</h3><p>The fine-tuned model got <b>98.5%</b> of 400 made-up breaks right. Fixed rules got <b>78%</b>.</p></div></div>
   <div class="split">
     <div>
       <p class="example-lead">A payment of &euro;32,702.74 should appear as $36,901.74 in the dollar report. It appears as $35,748.25. Why?</p>
@@ -105,8 +105,8 @@
 </div>
     </div>
     <div>
-      <div class="chart"><h3>Breaks solved correctly (400)</h3><div class="bar-row hi"><span>Fine-tuned model</span><span class="t"><i style="width:94%"></i></span><span class="v">94.0%</span></div><div class="bar-row"><span>Fixed rules</span><span class="t"><i style="width:80.8%"></i></span><span class="v">80.8%</span></div></div>
-      <div class="note"><p><strong>Where it failed.</strong> Some differences had no explanation, and those should go straight to a person. The model did that only 12.5% of the time and made up a fix for the rest. I made the check stricter and the test harder. I have not re-tested the model on it yet.</p></div>
+      <div class="chart"><h3>Breaks solved correctly (400)</h3><div class="bar-row hi"><span>Fine-tuned model</span><span class="t"><i style="width:98.5%"></i></span><span class="v">98.5%</span></div><div class="bar-row"><span>Fixed rules</span><span class="t"><i style="width:78%"></i></span><span class="v">78.0%</span></div></div>
+      <div class="note"><p><strong>What I fixed.</strong> Some differences have no explanation, and those should go straight to a person. My first model did that only 12.5% of the time and made up a fix for the rest. I made the check stricter, added harder trick cases and trained it again.</p></div>
       <div class="proof"><a class="primary" href="project-breakproof.html">How it works</a><a href="https://github.com/PottaKushal/breakproof">Code</a></div>
     </div>
   </div>
